@@ -1,0 +1,607 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    padding-top: 72px;
+}
+
+header {
+    background: #111827;
+    padding: 18px 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span,
+.about-footer h3 span {
+    color: #00bcd4;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00bcd4;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.image-carrousel {
+    position: relative;
+    z-index: 1;
+    min-height: 45vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 10% 40px;
+    overflow: hidden;
+    color: white;
+    scroll-margin-top: 72px;
+}
+
+.image-carrousel-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.image-carrousel-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.image-carrousel-slide.active {
+    opacity: 1;
+}
+
+.image-carrousel-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+.image-carrousel-content {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+}
+
+.image-carrousel-content h3 {
+    font-size: 22px;
+}
+
+.image-carrousel-content h1 {
+    font-size: 48px;
+    margin: 10px 0;
+}
+
+.image-carrousel-content h2 {
+    color: #00bcd4;
+    font-size: 30px;
+}
+
+.image-carrousel-content p {
+    font-size: 18px;
+    margin: 18px 0;
+    line-height: 1.7;
+}
+
+.image-carrousel-image {
+    position: relative;
+    z-index: 2;
+}
+
+.image-carrousel-image img {
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #00bcd4;
+    box-shadow: 0 0 25px rgba(0, 188, 212, 0.5);
+}
+
+.image-carrousel-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #00bcd4;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0097a7;
+    transform: translateY(-3px);
+}
+
+.btn.outline {
+    background: transparent;
+    border: 2px solid #00bcd4;
+}
+
+.btn.outline:hover {
+    background: #00bcd4;
+}
+
+.image-carrousel-prev,
+.image-carrousel-next {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    font-size: 22px;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.image-carrousel-prev {
+    left: 20px;
+}
+
+.image-carrousel-next {
+    right: 20px;
+}
+
+.image-carrousel-prev:hover,
+.image-carrousel-next:hover {
+    background: #00bcd4;
+}
+
+.image-carrousel-dots {
+    position: absolute;
+    z-index: 3;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+}
+
+.image-carrousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    cursor: pointer;
+}
+
+.image-carrousel-dot.active {
+    background: #00bcd4;
+}
+
+.section {
+    padding: 90px 8%;
+    text-align: center;
+    scroll-margin-top: 72px;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 20px;
+    color: #111827;
+}
+
+.description {
+    margin-bottom: 40px;
+    color: #666;
+}
+
+.skills {
+    background: #eaf7fa;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.skill-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+}
+
+.skill-card span {
+    font-size: 40px;
+}
+
+.skill-card h3 {
+    margin: 15px 0 10px;
+}
+
+.skill-card p {
+    color: #666;
+}
+
+.projects {
+    background: #fff;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.project-info span {
+    color: #0097a7;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.contact-section {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, #0f172a, #111827, #1e3a4f);
+    padding: 90px 8%;
+    text-align: center;
+    scroll-margin-top: 72px;
+    overflow: hidden;
+}
+
+.contact-section .section-title {
+    color: #00bcd4;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-section .description {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.contact-container {
+    max-width: 480px;
+    margin: auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 6px;
+}
+
+.form-group label {
+    color: #e5e7eb;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #00bcd4;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.contact-form button {
+    align-self: center;
+    padding: 10px 22px;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.about-footer {
+    position: relative;
+    z-index: 1;
+    background: #111827;
+    padding: 40px 20px 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+.about-footer h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.about-footer h3 span {
+    color: #00bcd4;
+}
+
+.about-footer p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.about-footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.about-footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.about-footer-links a:hover {
+    color: #00bcd4;
+}
+
+.footer-line {
+    width: 80%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 25px auto;
+}
+
+.about-footer .copyright {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.back-to-top {
+    display: inline-block;
+    color: #00bcd4;
+    text-decoration: none;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+.back-to-top:hover {
+    color: white;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 65px;
+    }
+
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #111827;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .image-carrousel {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        gap: 20px;
+        min-height: 55vh;
+        padding: 40px 25px 50px;
+    }
+
+    .image-carrousel-image img {
+        width: 155px;
+        height: 155px;
+    }
+
+    .image-carrousel-content {
+        max-width: 100%;
+    }
+
+    .image-carrousel-content h3 {
+        font-size: 18px;
+    }
+
+    .image-carrousel-content h1 {
+        font-size: 34px;
+    }
+
+    .image-carrousel-content h2 {
+        font-size: 23px;
+    }
+
+    .image-carrousel-content p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .image-carrousel-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .image-carrousel-prev {
+        left: 8px;
+    }
+
+    .image-carrousel-next {
+        right: 8px;
+    }
+
+    .section {
+        padding: 70px 6%;
+        scroll-margin-top: 65px;
+    }
+
+    .contact-section {
+        padding: 70px 6%;
+        scroll-margin-top: 65px;
+    }
+
+    .contact-section .section-title {
+        font-size: 30px;
+    }
+
+    .contact-container {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .about-footer {
+        margin-top: 0;
+        padding: 35px 10px 20px;
+    }
+
+    .about-footer-links {
+        gap: 18px;
+    }
+
+    .about-footer-links a {
+        font-size: 14px;
+    }
+
+    .footer-line {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .image-carrousel-content h1 {
+        font-size: 28px;
+    }
+}
